@@ -1,0 +1,9 @@
+{
+  "name": "${localWorkspaceFolderBasename} (ESP-IDF)",
+  "image": "@IMAGE@",
+  "containerEnv": {
+    // Serial port over the network. Set ESP_HOST and ESP_TCP_PORT on the machine
+    // that runs the container; without them the board is expected on that machine (Mac).
+    "ESPPORT": "rfc2217://${localEnv:ESP_HOST:host.docker.internal}:${localEnv:ESP_TCP_PORT:4000}?ign_set_control"
+  }
+}

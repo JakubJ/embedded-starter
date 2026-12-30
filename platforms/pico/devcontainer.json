@@ -1,0 +1,10 @@
+{
+  "name": "${localWorkspaceFolderBasename} (Pico)",
+  "image": "@IMAGE@",
+  "containerEnv": {
+    // Board type, see pico-sdk/src/boards: pico, pico_w, pico2, pico2_w
+    "PICO_BOARD": "pico2_w",
+    // Machine with the Debug Probe and OpenOCD. Without PROBE_HOST it is this one (Mac).
+    "PROBE_HOST": "${localEnv:PROBE_HOST:host.docker.internal}"
+  }
+}

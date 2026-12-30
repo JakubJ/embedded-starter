@@ -1,0 +1,24 @@
+{
+  "name": "image-pico",
+  "build": { "dockerfile": "Dockerfile" },
+  "features": {
+    "ghcr.io/devcontainers/features/node:1": { "version": "lts" },
+    "ghcr.io/devcontainers/features/github-cli:1": {},
+    "ghcr.io/anthropics/devcontainer-features/claude-code:1.0": {}
+  },
+  // Everything below is stored in the image label and inherited by every project.
+  "remoteUser": "dev",
+  "containerEnv": {
+    "CLAUDE_CONFIG_DIR": "/home/dev/.claude",
+    "DISABLE_AUTOUPDATER": "1",
+    "CCACHE_DIR": "/ccache",
+    // Lets different projects reuse each other's compiled SDK objects.
+    "CCACHE_BASEDIR": "/workspaces",
+    "CCACHE_NOHASHDIR": "true"
+  },
+  "mounts": [
+    "source=claude-code-config,target=/home/dev/.claude,type=volume",
+    "source=embedded-ccache,target=/ccache,type=volume"
+  ],
+  "customizations": { "vscode": { "extensions": [ "ms-vscode.cmake-tools", "marus25.cortex-debug" ] } }
+}
